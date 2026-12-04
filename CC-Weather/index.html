@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+</head>
+<body>
+    <h2 id="weather-output">...</h2>
+    
+    <script>
+        const API_URL = "https://api.open-meteo.com/v1/forecast?latitude=60&longitude=25&current_weather=true&windspeed_unit=ms";
+
+        async function getWeather() {
+            const resp = await fetch(API_URL);
+            const weather = await resp.json();
+
+            console.log(weather);
+            document.getElementById('weather-output').textContent = `
+                It's ${weather.current_weather.temperature}
+                ${weather.current_weather_units.temperature}
+                 and the wind speed is
+                ${weather.current_weather.windspeed}
+                ${weather.current_weather_units.windspeed}
+            `;
+        }
+        getWeather();
+
+    </script>
+
+</body>
+</html>
