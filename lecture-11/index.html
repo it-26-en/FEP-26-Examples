@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        // spread syntax
+        const myArr = [1,2,3,4];
+        const myNewArr = [...myArr, 7, 8, 9];
+        console.log(myNewArr);
+        console.log([...myArr, ...myNewArr]);
+
+        // object: use spread syntax to create an updated copy 
+        //  ==> later properties overwrite earlier ones.
+        const coffee = { name: "Coffe", price: 3, stock: 100 };
+        console.log(coffee);
+        //console.log({...coffee, price: 5, stock: 99, type: "beverage"});
+
+        // shallow/deep copies
+        const tea = coffee; // <== shallow copy
+        tea.name = 'Tea';
+        console.log(tea);
+        console.log(coffee); // What happended?! 
+
+        tea.props = { foo: "bar" };
+        const te = {...tea}; // creates a new object, but not a real deep copy
+        te.name = 'Te';
+        console.log(te);
+        const deepTea = structuredClone(tea); // real deep copy
+
+        te.props.foo = 'baz'; // still changes the original
+        console.log(tea);
+        console.log(deepTea);
+
+        // map, filter, find...
+        const products = [
+            { name: "Coffe", price: 3, stock: 100 },
+            { name: "Tea", price: 3, stock: 15 },  
+            { name: "Gingerbread", price: 1, stock: 0 }, 
+            { name: "Glögi", price: 7, stock: 0 }, 
+            { name: "Ice Cream", price: 4, stock: 45 } 
+        ];
+
+        function appendToBody(elementArr) {
+            elementArr.forEach(e => {
+                document.body.append(e);
+            })
+        }
+
+        function listProducts(prodArr, title = "Products") {
+            const prodList = document.createElement('ul');
+            
+            prodArr.forEach(p => {
+                const prodItem = document.createElement('li');
+
+                /*
+                const stockInfo = p.stock;
+                if (p.stock <= 0) {
+                    stockInfo = "Out of stock";
+                }*/
+
+                prodItem.textContent = `
+                    ${p.name} costs ${p.price.toFixed(2)} €, stock:
+                    ${(p.stock <= 0) ? " OUT OF STOCK!" : p.stock}
+                `; // Note ternary operator!
+                prodList.append(prodItem);
+
+            });
+
+            const listTitle = document.createElement('h3');
+            listTitle.append(title);
+
+            return [listTitle, prodList];
+        }
+
+        appendToBody(listProducts(products, "Our products"));
+        
+
+        // find()
+        function searchProduct(prodArr, searchName) {
+            return prodArr.find(p => p.name === searchName);
+
+            // Improved case-insensitive version:
+            //return prodArr.find(p => p.name.toLowerCase() === searchName.toLowerCase());
+        }
+        console.log(searchProduct(products, "Tea"));
+
+        // Only products in stock, filter()
+        //const productsInStock = products.filter(prod => prod.stock > 0);
+        appendToBody(listProducts(products.filter(prod => prod.stock > 0), "In stock:"));
+
+        // Black Friday Campaign: All products 20% off! map()
+        const campaign = products.map(pObj => (
+            {...pObj, price: pObj.price * 0.8 }
+        ));
+        appendToBody(listProducts(campaign, "Black Friday!"));
+
+    </script>
+</body>
+</html>

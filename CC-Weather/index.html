@@ -7,11 +7,13 @@
 </head>
 <body>
     <h2 id="weather-output">...</h2>
+    <h2 id="weather-output2">...</h2>
     
     <script>
         const API_URL = "https://api.open-meteo.com/v1/forecast?latitude=60&longitude=25&current_weather=true&windspeed_unit=ms";
 
-        async function getWeather() {
+        // IIFE:
+        (async () => {
             const resp = await fetch(API_URL);
             const weather = await resp.json();
 
@@ -23,10 +25,25 @@
                 ${weather.current_weather.windspeed}
                 ${weather.current_weather_units.windspeed}
             `;
-        }
-        getWeather();
-
+        })();
     </script>
+
+    <!-- Side-note: modules support top level await without an async function (no IIFE needed) -->
+    <script type="module">
+        const resp = await fetch(API_URL);
+        const weather = await resp.json();
+
+        console.log(weather);
+        document.getElementById('weather-output2').textContent = `
+            It's ${weather.current_weather.temperature}
+            ${weather.current_weather_units.temperature}
+                and the wind speed is
+            ${weather.current_weather.windspeed}
+            ${weather.current_weather_units.windspeed}
+        `;
+    </script>
+
+
 
 </body>
 </html>
