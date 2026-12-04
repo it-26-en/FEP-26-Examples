@@ -45,12 +45,15 @@
             { name: "Ice Cream", price: 4, stock: 45 } 
         ];
 
+        // We'll keep DOM modification isolated here:
         function appendToBody(elementArr) {
             elementArr.forEach(e => {
                 document.body.append(e);
             })
         }
 
+        // This pure function will always give the same output given a certain input, 
+        // and it doesn't have side effects or hidden dependencies
         function listProducts(prodArr, title = "Products") {
             const prodList = document.createElement('ul');
             
